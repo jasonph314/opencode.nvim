@@ -46,6 +46,13 @@ local default_config = {
     loading_indicator = "eol", -- "eol" (end of line), "statusline", "none"
     loading_delay = 100, -- ms delay before showing loading indicator (avoids flicker)
   },
+  inline = {
+    enabled = true,
+    keybind = "<C-k>",
+    preview = true,
+    prompt_width = 60,
+    prompt_height = 3,
+  },
   voice = {
     enabled = true,
     keybind = "<leader>r", -- Push-to-talk keybind
@@ -98,6 +105,12 @@ function M.setup(opts)
   local ui_ok, ui_module = pcall(require, "opencode.ui")
   if ui_ok and ui_module.setup_highlights then
     ui_module.setup_highlights()
+  end
+
+  -- Load inline edit module
+  local inline_ok, inline_module = pcall(require, "opencode.inline")
+  if inline_ok then
+    M.inline = inline_module
   end
 
   -- Load voice module

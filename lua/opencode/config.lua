@@ -7,6 +7,7 @@
 ---@field context? OpenCodeContextConfig
 ---@field session? OpenCodeSessionConfig
 ---@field ui? OpenCodeUIConfig
+---@field inline? OpenCodeInlineConfig
 ---@field voice? OpenCodeVoiceConfig
 
 ---@class OpenCodeServerConfig
@@ -47,6 +48,14 @@
 ---@field statusline? boolean Show in statusline
 ---@field loading_indicator? string Loading indicator style: "eol" (end of line), "statusline", "none"
 ---@field loading_delay? number Delay in ms before showing loading indicator (to avoid flicker)
+
+---@class OpenCodeInlineConfig
+---@field enabled? boolean Enable inline edit
+---@field keybind? string Keybind to trigger inline edit in visual mode
+---@field preview? boolean Show diff preview before applying
+---@field prompt_width? number Width of the prompt window
+---@field prompt_height? number Height of the prompt window
+---@field prompt_template? string Custom prompt template
 
 ---@class OpenCodeVoiceConfig
 ---@field enabled? boolean Enable voice commands
@@ -106,6 +115,12 @@ end
 ---@return OpenCodeUIConfig
 function M.get_ui()
   return M.get().ui
+end
+
+---Get inline configuration
+---@return OpenCodeInlineConfig
+function M.get_inline()
+  return M.get().inline or {}
 end
 
 ---Get voice configuration

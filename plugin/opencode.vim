@@ -25,6 +25,8 @@ command! OpenCodeAcceptLine lua require('opencode').accept_line()
 command! OpenCodeDismiss lua require('opencode').dismiss_suggestion()
 command! OpenCodeClearCache lua require('opencode').clear_cache()
 command! OpenCodeReset lua require('opencode').reset()
+command! -range OpenCodeInlineEdit lua require('opencode.inline').edit()
+command! OpenCodeInlineCancel lua require('opencode.inline').cancel()
 
 " Default keymaps (can be disabled with g:opencode_disable_default_keymaps)
 " Note: Most keymaps are now set up in the completion module for better integration
@@ -37,6 +39,9 @@ if !exists('g:opencode_disable_default_keymaps') || !g:opencode_disable_default_
 
   " Normal mode - clear cache
   nnoremap <silent> <leader>ox <Cmd>OpenCodeClearCache<CR>
+
+  " Visual mode - inline edit (use <Cmd> to preserve visual mode context)
+  xnoremap <silent> <C-k> :<C-u>OpenCodeInlineEdit<CR>
 endif
 
 " Restore cpoptions
